@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Etika Bisnis: Lapindo </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="logo.png" type="image/png" sizes="32x32">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                        },
+                        ocean: {
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                        },
+                        earth: {
+                            500: '#d97706',
+                            900: '#78350f',
+                        },
+                        alert: '#ef4444',
+                        dark: '#0f172a',
+                        light: '#f8fafc',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0,0,0,0.08)',
+                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-up': 'fadeUp 0.8s ease-out forwards',
+                        'bounce-slow': 'bounce 2s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #334155;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #15803d 0%, #0ea5e9 100%);
+            -webkit-background-clip: text;
+            background-clip: text; /* Ditambahkan untuk fix warning VS Code */
+            -webkit-text-fill-color: transparent;
+        }
+        .modern-card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid #f1f5f9;
+            transition: all 0.3s ease;
+        }
+        .modern-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: #dcfce7;
+        }
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(to right, #22c55e, #0ea5e9);
+            z-index: 1001;
+            width: 0%;
+            transition: width 0.1s;
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #16a34a;
+            transition: width 0.3s ease-in-out;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Reveal Animation Class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Next Button Style */
+        .next-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: white;
+            color: #16a34a;
+            border: 1px solid #dcfce7;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-top: 0.5rem; /* Reduced margin significantly */
+        }
+        .next-btn:hover {
+            background-color: #16a34a;
+            color: white;
+            transform: translateY(5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Scroll Progress -->
+    <div id="scroll-progress"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-200 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2 font-bold text-xl text-brand-900 tracking-tight">
+                <div class="w-8 h-8 bg-gradient-to-br from-brand-500 to-ocean-500 rounded-lg flex items-center justify-center text-white">
+                    <i class="fas fa-leaf text-sm"></i>
+                </div>
+                <span>Etika<span class="text-brand-600">Profesi</span></span>
+            </div>
+            
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-600">
+                <a href="#home" class="nav-link hover:text-brand-600 transition">Beranda</a>
+                <a href="#team" class="nav-link hover:text-brand-600 transition">Tim</a>
+                <a href="#irony" class="nav-link hover:text-brand-600 transition">Studi Kasus</a>
+                <a href="#causality" class="nav-link hover:text-brand-600 transition">Analisis</a>
+                <a href="#maneuver" class="nav-link hover:text-brand-600 transition">Manuver</a> <!-- Link Baru -->
+                <a href="#data" class="nav-link hover:text-brand-600 transition">Data</a>
+                <a href="#solution" class="px-5 py-2.5 bg-brand-600 text-white rounded-full hover:bg-brand-700 transition shadow-sm hover:shadow-md">
+                    Solusi
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex items-center relative overflow-hidden pt-20">
+        <!-- Abstract Background Shapes -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-0 right-0 w-2/3 h-full bg-gradient-to-l from-brand-50/50 to-transparent"></div>
+            <div class="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-ocean-100/30 rounded-full blur-[80px]"></div>
+            <div class="absolute top-[-10%] right-[-5%] w-[400px] h-[400px] bg-brand-100/40 rounded-full blur-[80px]"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8 animate-fade-up">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-full text-xs font-semibold text-brand-700 shadow-sm">
+                        <span class="w-2 h-2 bg-alert rounded-full animate-pulse"></span>
+                        Studi Kasus: PT. Lapindo Brantas Inc.
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-slate-900 leading-[1.1]">
+                        Etika Bisnis <br>
+                        <span class="text-gradient">Pasca-Bencana</span>
+                    </h1>
+                    
+                    <p class="text-lg text-slate-600 leading-relaxed max-w-lg">
+                        Analisis Kewajiban Pemulihan Sosial dalam Perspectif <span class="font-semibold text-slate-800">Hak Asasi Manusia</span> & <span class="font-semibold text-slate-800">Etika Data</span>.
+                    </p>
+
+                    <div class="flex gap-4 pt-2">
+                        <a href="#team" class="px-8 py-4 bg-brand-600 text-white rounded-xl font-semibold hover:bg-brand-700 transition shadow-lg shadow-brand-500/20 hover:shadow-brand-500/40 flex items-center gap-2">
+                            Lihat Anggota <i class="fas fa-users"></i>
+                        </a>
+                        <a href="#irony" class="px-8 py-4 bg-white text-slate-700 border border-slate-200 rounded-xl font-semibold hover:bg-slate-50 transition shadow-sm hover:shadow-md">
+                            Mulai Analisis
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Illustration (Clean & Professional) -->
+                <div class="relative hidden md:block animate-float">
+                    <div class="relative z-10 modern-card p-6 rotate-3 max-w-md mx-auto">
+                        <div class="aspect-video rounded-lg overflow-hidden bg-slate-100 relative mb-4">
+                            <!-- Abstract Representation of Land -->
+                            <div class="absolute bottom-0 w-full h-1/3 bg-earth-500 opacity-80"></div>
+                            <div class="absolute bottom-0 w-full h-full flex items-center justify-center">
+                                <i class="fas fa-mountain text-6xl text-slate-300"></i>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="h-2 w-1/3 bg-slate-200 rounded-full"></div>
+                            <div class="h-2 w-2/3 bg-slate-200 rounded-full"></div>
+                            <div class="flex justify-between items-center pt-2">
+                                <span class="text-xs font-semibold text-slate-500">Status Lingkungan</span>
+                                <span class="text-xs font-bold text-alert px-2 py-1 bg-red-50 rounded">KRITIS</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Background Card -->
+                    <div class="absolute top-4 left-10 right-10 bottom-0 bg-brand-100 rounded-2xl -z-10 -rotate-3"></div>
+                </div>
+            </div>
+            
+            <!-- Next Button -->
+            <div class="text-center mt-12 animate-bounce-slow">
+                <a href="#team" class="next-btn" title="Lanjut ke Anggota Kelompok">
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: TEAM MEMBERS (UPDATED: 4 MEMBERS) -->
+    <section id="team" class="py-24 bg-slate-50 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-600 font-bold tracking-wider text-sm uppercase mb-2 block">Our Team</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900">Anggota Kelompok 3</h2>
+                <div class="w-16 h-1.5 bg-brand-500 mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-6 reveal"> <!-- Changed grid-cols-3 to grid-cols-4 -->
+                <!-- Member 1 -->
+                <div class="modern-card p-6 text-center group">
+                    <div class="w-20 h-20 mx-auto bg-brand-100 rounded-full flex items-center justify-center text-brand-600 mb-4 group-hover:scale-110 transition">
+                        <i class="fas fa-user text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Imron Rosyadi</h3>
+                    <p class="text-slate-500 text-xs mb-2">2303000066</p>
+                    <span class="px-3 py-1 bg-brand-50 text-brand-700 text-xs font-semibold rounded-full">Developer</span>
+                </div>
+
+                <!-- Member 2 -->
+                <div class="modern-card p-6 text-center group">
+                    <div class="w-20 h-20 mx-auto bg-ocean-100 rounded-full flex items-center justify-center text-ocean-600 mb-4 group-hover:scale-110 transition">
+                        <i class="fas fa-user text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Muhammad Yusuf</h3>
+                    <p class="text-slate-500 text-xs mb-2">2303000075</p>
+                    <span class="px-3 py-1 bg-ocean-50 text-ocean-700 text-xs font-semibold rounded-full">Layouter</span>
+                </div>
+
+                <!-- Member 3 -->
+                <div class="modern-card p-6 text-center group">
+                    <div class="w-20 h-20 mx-auto bg-earth-100 rounded-full flex items-center justify-center text-earth-600 mb-4 group-hover:scale-110 transition">
+                        <i class="fas fa-user text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Abdul Malik</h3>
+                    <p class="text-slate-500 text-xs mb-2">2303000059</p>
+                    <span class="px-3 py-1 bg-earth-50 text-earth-700 text-xs font-semibold rounded-full">Member</span>
+                </div>
+
+                <!-- Member 4 (NEW) -->
+                <div class="modern-card p-6 text-center group">
+                    <div class="w-20 h-20 mx-auto bg-slate-100 rounded-full flex items-center justify-center text-slate-600 mb-4 group-hover:scale-110 transition">
+                        <i class="fas fa-user text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Royhan Asad</h3>
+                    <p class="text-slate-500 text-xs mb-2">2303000074</p>
+                    <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-semibold rounded-full">Member</span>
+                </div>
+            </div>
+
+            <!-- Next Button -->
+            <div class="text-center w-full">
+                <a href="#irony" class="next-btn" title="Lanjut ke Studi Kasus">
+                    <i class="fas fa-arrow-down"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1: THE IRONY (Timeline) -->
+    <section id="irony" class="py-24 bg-white relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Ironi Dua Dekade</h2>
+                <div class="w-20 h-1.5 bg-brand-500 mx-auto rounded-full"></div>
+                <p class="mt-4 text-slate-600 max-w-2xl mx-auto">Pergeseran narasi yang melupakan esensi kemanusiaan demi keuntungan ekonomi baru.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 relative">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-slate-100 rounded-full z-10 flex items-center justify-center">
+                    <i class="fas fa-angle-right text-slate-400"></i>
+                </div>
+
+                <!-- 2006 Card -->
+                <div class="modern-card p-8 border-l-4 border-l-earth-500 reveal">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-earth-500/10 rounded-full flex items-center justify-center text-earth-900">
+                            <i class="fas fa-calendar-alt text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="block text-sm font-bold text-earth-900 tracking-wide uppercase">Mei 2006</span>
+                            <h3 class="text-2xl font-bold text-slate-900">Bencana Nasional</h3>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        Semburan lumpur panas menenggelamkan ribuan rumah dan menghancurkan ekosistem sosial. Fokus utama adalah <strong>penyelamatan & ganti rugi</strong>.
+                    </p>
+                    <div class="inline-flex items-center gap-2 text-sm text-earth-900 font-medium bg-earth-500/10 px-3 py-1 rounded-full">
+                        <i class="fas fa-exclamation-circle"></i> Kerusakan Permanen
+                    </div>
+                </div>
+
+                <!-- 2024 Card -->
+                <div class="modern-card p-8 border-l-4 border-l-brand-500 reveal">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-brand-500/10 rounded-full flex items-center justify-center text-brand-700">
+                            <i class="fas fa-bolt text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="block text-sm font-bold text-brand-700 tracking-wide uppercase">2024 - Sekarang</span>
+                            <h3 class="text-2xl font-bold text-slate-900">Potensi Ekonomi</h3>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        Penemuan <span class="font-bold text-slate-800">Lithium & Stronsium</span> mengubah narasi menjadi "Harta Karun". Isu pemulihan kesehatan warga perlahan tenggelam.
+                    </p>
+                    <div class="flex items-center justify-between bg-brand-50 p-3 rounded-lg border border-brand-100">
+                        <span class="text-sm font-semibold text-brand-800">Kandungan Lithium</span>
+                        <span class="text-lg font-bold text-brand-600">99-280 PPM</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Button -->
+            <div class="text-center w-full">
+                <a href="#causality" class="next-btn" title="Lanjut ke Analisis">
+                    <i class="fas fa-arrow-down"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: CAUSALITY ANALYSIS (COMPACT VIEW) -->
+    <section id="causality" class="min-h-screen flex flex-col justify-center py-20 bg-slate-50 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6 text-center reveal">Analisis Akar Masalah</h2>
+            
+            <div class="bg-white rounded-3xl shadow-soft border border-slate-100 overflow-hidden reveal">
+                <div class="grid md:grid-cols-2">
+                    <!-- Visual Diagram Area -->
+                    <div class="bg-slate-900 p-6 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-slate-800 to-slate-900"></div>
+                        
+                        <!-- Simple Technical Diagram CSS -->
+                        <div class="relative z-10 w-full max-w-[240px] aspect-[3/4] bg-slate-800/50 rounded-xl border border-slate-700 p-4 backdrop-blur-sm">
+                            <h4 class="text-slate-400 text-xs font-mono mb-4 text-center">CROSS SECTION VIEW</h4>
+                            <div class="relative h-full w-full bg-slate-900/50 rounded border border-slate-700 overflow-hidden">
+                                <!-- Layers -->
+                                <div class="w-full h-1/4 bg-[#8b5cf6]/20 border-b border-slate-700"></div> <!-- Clay -->
+                                <div class="w-full h-3/4 bg-[#3b82f6]/10"></div> <!-- Rock -->
+                                
+                                <!-- Well -->
+                                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-3/4 bg-slate-500"></div>
+                                
+                                <!-- Casing (Top Only) -->
+                                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-4 h-1/3 border-x-2 border-green-500"></div>
+                                <div class="absolute top-[15%] right-2 text-[10px] text-green-500 font-mono">← Casing</div>
+                                
+                                <!-- Failure Point -->
+                                <div class="absolute top-[40%] left-1/2 -translate-x-1/2 w-6 h-6 bg-red-500/20 rounded-full animate-ping"></div>
+                                <div class="absolute top-[40%] right-2 text-[10px] text-red-400 font-mono">← Kick/Retakan</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content Area -->
+                    <div class="p-6 md:p-8 flex flex-col justify-center">
+                        <div class="mb-4">
+                            <h3 class="text-xl md:text-2xl font-bold text-slate-900 mb-2">Kegagalan Teknis</h3>
+                            <p class="text-sm font-medium text-slate-500">Berdasarkan Studi: Davies et al. (2008)</p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex gap-4">
+                                <div class="mt-1 flex-shrink-0 w-8 h-8 bg-red-50 rounded-full flex items-center justify-center text-red-500">
+                                    <i class="fas fa-times"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800">Tidak Memasang Casing</h4>
+                                    <p class="text-slate-600 text-sm mt-1">Pada kedalaman kritis (~9000ft), lubang bor dibiarkan terbuka, dinding sumur tidak kuat menahan tekanan.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4">
+                                <div class="mt-1 flex-shrink-0 w-8 h-8 bg-orange-50 rounded-full flex items-center justify-center text-orange-500">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800">Prioritas Profit</h4>
+                                    <p class="text-slate-600 text-sm mt-1">Keputusan didasarkan pada efisiensi biaya (*Cost-Benefit Analysis*), mengabaikan prinsip *Safety Engineering*.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-6 border-t border-slate-100">
+                            <p class="text-sm text-slate-500 italic">"Berlindung di balik alasan 'Bencana Alam' adalah bentuk pengingkaran tanggung jawab."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Button -->
+            <div class="text-center w-full mt-2">
+                <a href="#maneuver" class="next-btn" title="Lanjut ke Manuver Korporasi">
+                    <i class="fas fa-arrow-down"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: MANUVER KORPORASI (COMPACT VIEW) -->
+    <section id="maneuver" class="min-h-screen flex flex-col justify-center py-20 bg-white relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-6 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-2">Manuver Hukum Korporasi</h2>
+                <div class="w-16 h-1.5 bg-earth-500 mx-auto rounded-full"></div>
+                <p class="mt-2 text-slate-600 max-w-2xl mx-auto">Strategi pengalihan tanggung jawab melalui manipulasi terminologi hukum.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 items-center reveal">
+                <!-- Text Explanation -->
+                <div>
+                    <div class="mb-6">
+                        <span class="text-earth-500 font-bold tracking-wider text-sm uppercase mb-1 block">Strategi Jual Beli Aset</span>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-3">Menghindari "Ganti Rugi"</h3>
+                        <p class="text-slate-600 leading-relaxed mb-3 text-sm">
+                            Korporasi menggunakan skema <strong class="text-slate-800">"Jual Beli Aset"</strong> alih-alih "Ganti Rugi". Ini adalah taktik hukum untuk mengubah status korban menjadi penjual tanah.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed text-sm">
+                            Dengan skema ini, tanggung jawab perusahaan dianggap <strong class="text-alert">selesai (putus)</strong> begitu transaksi lunas. Dampak lingkungan jangka panjang menjadi tidak relevan.
+                        </p>
+                    </div>
+
+                    <div class="bg-earth-50 border-l-4 border-earth-500 p-4 rounded-r-lg">
+                        <h4 class="font-bold text-earth-900 flex items-center gap-2 mb-1">
+                            <i class="fas fa-gavel"></i> Implikasi Etis
+                        </h4>
+                        <p class="text-xs md:text-sm text-earth-900">
+                            Prinsip <em>Polluter Pays Principle</em> diamputasi. Perusahaan "membeli" risiko, bukan memulihkannya.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Visual Comparison Card -->
+                <div class="space-y-3">
+                    <!-- Ideal Scenario -->
+                    <div class="modern-card p-5 border-l-4 border-l-brand-500">
+                        <div class="flex justify-between items-start mb-1">
+                            <h4 class="font-bold text-slate-800 text-sm">Skema Ideal (Ganti Rugi)</h4>
+                            <i class="fas fa-check-circle text-brand-500 text-lg"></i>
+                        </div>
+                        <ul class="text-xs md:text-sm text-slate-600 space-y-1">
+                            <li class="flex items-center gap-2"><i class="fas fa-user-injured text-brand-500"></i> Status: Korban Bencana</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-infinity text-brand-500"></i> Hubungan: Berkelanjutan</li>
+                        </ul>
+                    </div>
+
+                    <!-- Real Scenario -->
+                    <div class="modern-card p-5 border-l-4 border-l-alert">
+                        <div class="flex justify-between items-start mb-1">
+                            <h4 class="font-bold text-slate-800 text-sm">Realita (Jual Beli Putus)</h4>
+                            <i class="fas fa-times-circle text-alert text-lg"></i>
+                        </div>
+                        <ul class="text-xs md:text-sm text-slate-600 space-y-1">
+                            <li class="flex items-center gap-2"><i class="fas fa-hand-holding-usd text-alert"></i> Status: Penjual Tanah</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-cut text-alert"></i> Hubungan: Putus setelah bayar</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Button -->
+            <div class="text-center w-full mt-2">
+                <a href="#data" class="next-btn" title="Lanjut ke Dark Data">
+                    <i class="fas fa-arrow-down"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: DARK DATA (Clean Dashboard Style) -->
+    <section id="data" class="py-24 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center reveal">
+                <div>
+                    <span class="text-ocean-600 font-bold tracking-wider text-sm uppercase mb-2 block">Isu Transparansi Data</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6">Fenomena "Dark Data"</h2>
+                    <p class="text-slate-600 leading-relaxed mb-6">
+                        Di era keterbukaan informasi, terjadi ketimpangan akses data (*Information Asymmetry*) yang mencolok antara kepentingan korporasi dan keselamatan publik.
+                    </p>
+                    
+                    <div class="bg-slate-50 border-l-4 border-alert p-5 rounded-r-lg mb-8">
+                        <h4 class="font-bold text-slate-800 flex items-center gap-2 mb-2">
+                            <i class="fas fa-exclamation-triangle text-alert"></i> Pelanggaran Etika IT
+                        </h4>
+                        <p class="text-sm text-slate-600">
+                            Menyembunyikan data yang menyangkut risiko nyawa manusia (kualitas udara/air) melanggar prinsip "Right to Know".
+                        </p>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <span class="px-4 py-2 bg-slate-100 text-slate-600 rounded-full text-sm font-medium"><i class="fas fa-server mr-2"></i>Big Data</span>
+                        <span class="px-4 py-2 bg-slate-100 text-slate-600 rounded-full text-sm font-medium"><i class="fas fa-wifi mr-2"></i>IoT Ready</span>
+                    </div>
+                </div>
+
+                <!-- Data Visualization Cards -->
+                <div class="space-y-6">
+                    <!-- Card 1 -->
+                    <div class="modern-card p-6 border border-slate-200">
+                        <div class="flex justify-between items-end mb-2">
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">Data Geologi & Mineral</h4>
+                                <span class="text-xs text-slate-500">Dimiliki Korporasi & Pemerintah</span>
+                            </div>
+                            <span class="text-2xl font-bold text-brand-600">98%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2.5">
+                            <div class="bg-brand-500 h-2.5 rounded-full" style="width: 98%"></div>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-2 text-right">Status: Sangat Lengkap & Rahasia</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="modern-card p-6 border border-slate-200">
+                        <div class="flex justify-between items-end mb-2">
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">Data Kesehatan Publik</h4>
+                                <span class="text-xs text-slate-500">Akses Warga</span>
+                            </div>
+                            <span class="text-2xl font-bold text-alert">4%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2.5">
+                            <div class="bg-alert h-2.5 rounded-full" style="width: 4%"></div>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-2 text-right">Status: Tidak Tersedia / Anekdotal</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Button -->
+            <div class="text-center w-full mt-16">
+                <a href="#solution" class="next-btn" title="Lanjut ke Solusi">
+                    <i class="fas fa-arrow-down"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: SOLUTIONS (Clean Grid) -->
+    <section id="solution" class="py-24 bg-slate-900 text-white relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 30px 30px;"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Rekomendasi Solusi</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">Langkah strategis untuk memulihkan keadilan dan mencegah bencana di masa depan.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 reveal">
+                <!-- Card 1 -->
+                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:bg-slate-750 transition group">
+                    <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center text-blue-400 mb-6 group-hover:scale-110 transition">
+                        <i class="fas fa-university text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Pemerintah</h3>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-blue-500 mt-1"></i> Moratorium izin tambang baru.</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-blue-500 mt-1"></i> Audit lingkungan independen.</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-blue-500 mt-1"></i> Tegakkan prinsip *Strict Liability*.</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:bg-slate-750 transition group">
+                    <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center text-green-400 mb-6 group-hover:scale-110 transition">
+                        <i class="fas fa-chart-line text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Korporasi</h3>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i> Open Data Dashboard publik.</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i> API sensor kualitas udara *real-time*.</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i> Hentikan monopoli data geologis.</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:bg-slate-750 transition group">
+                    <div class="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center text-orange-400 mb-6 group-hover:scale-110 transition">
+                        <i class="fas fa-users text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Masyarakat IT</h3>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-orange-500 mt-1"></i> Gerakan *Citizen Science*.</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-orange-500 mt-1"></i> Jaringan sensor mandiri (IoT).</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-orange-500 mt-1"></i> Advokasi berbasis data (*Counter-Data*).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Next Button (Back to Top) -->
+            <div class="text-center w-full mt-16">
+                <a href="#home" class="next-btn" title="Kembali ke Atas" style="background-color: #0f172a; border-color: #1e293b; color: white;">
+                    <i class="fas fa-arrow-up"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h4 class="font-bold text-slate-900 text-lg mb-2">"Teknologi tanpa etika adalah kehancuran yang menunggu waktu."</h4>
+            <p class="text-slate-500 text-sm mb-8">Tugas Akhir Etika Profesi IT </p>
+            
+            <div class="flex justify-center gap-6">
+                <a href="#" class="text-slate-400 hover:text-brand-600 transition"><i class="fab fa-github text-xl"></i></a>
+                <a href="#" class="text-slate-400 hover:text-brand-600 transition"><i class="fab fa-linkedin text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVITY SCRIPT -->
+    <script>
+        // Smooth Scroll Spy & Reveal
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("scroll-progress").style.width = scrolled + "%";
+
+            // Navbar Shadow on Scroll
+            const nav = document.getElementById('navbar');
+            if (winScroll > 50) {
+                nav.classList.add('shadow-sm');
+                nav.classList.replace('bg-white/80', 'bg-white/95');
+            } else {
+                nav.classList.remove('shadow-sm');
+                nav.classList.replace('bg-white/95', 'bg-white/80');
+            }
+        });
+    </script>
+</body>
+</html>

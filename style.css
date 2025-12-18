@@ -1,0 +1,130 @@
+/* Reset dasar dan font */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    background-color: #fafafa;
+    /* Mencegah scroll horizontal saat transisi */
+    overflow-x: hidden; 
+}
+
+/* 1. Checkbox Tersembunyi */
+.sidebar-toggle-input {
+    display: none; /* Sembunyikan checkbox-nya */
+}
+
+/* 2. Tombol Hamburger (Tetap) */
+.hamburger-btn {
+    position: fixed; /* Kunci agar tetap di tempat! */
+    top: 15px;
+    left: 15px;
+    font-size: 28px;
+    background: #333;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    z-index: 1001; /* Harus di atas segalanya */
+    border-radius: 5px;
+}
+
+/* 3. Sidebar (Geser) */
+.sidebar {
+    height: 100vh;
+    width: 250px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #fff;
+    border-right: 1px solid #ddd;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    
+    /* Sembunyikan ke kiri secara default */
+    transform: translateX(-100%); 
+    
+    /* Efek transisi */
+    transition: transform 0.3s ease-in-out; 
+    z-index: 1000;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.sidebar h3 {
+    margin-top: 60px; /* Memberi ruang untuk tombol hamburger */
+}
+
+.sidebar ul {
+    list-style: none; padding: 0;
+}
+
+.sidebar li a {
+    display: block; padding: 12px 0; text-decoration: none; color: #444;
+}
+
+/* 4. Wrapper Konten (Ikut Geser) */
+.content-wrapper {
+    margin-left: 0; /* Default */
+    transition: margin-left 0.3s ease-in-out; /* Transisi geser */
+    padding-top: 1px; /* Trik untuk mencegah margin collapse */
+}
+
+.header {
+    background-color: #333;
+    color: white;
+    padding: 20px;
+    /* Memberi ruang agar tidak tertutup tombol hamburger */
+    padding-left: 80px; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+
+
+.main-content {
+    padding: 30px;
+}
+
+/* === INI ADALAH BAGIAN UTAMA (THE HACK) === */
+
+/* Ketika checkbox ter-centang (dicentang)... */
+/* (~) adalah "general sibling combinator" */
+
+/* 1. Tampilkan Sidebar */
+.sidebar-toggle-input:checked ~ .sidebar {
+    transform: translateX(0); /* Pindahkan ke posisi 0 */
+}
+
+/* 2. Dorong Wrapper Konten */
+.sidebar-toggle-input:checked ~ .content-wrapper {
+    margin-left: 250px; /* Dorong sejauh lebar sidebar */
+}
+
+
+/* 5. Shadow Box (dengan efek ditekan) */
+.box-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.shadow-box {
+    flex: 1;
+    min-width: 250px;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    user-select: none;
+    
+    /* Transisi untuk efek "ditekan" */
+    transition: transform 0.1s ease-out, box-shadow 0.1s ease-out;
+}
+
+/* Efek "bergerak sedikit saat ditekan" */
+/* :active adalah pseudo-class untuk elemen yang sedang ditekan */
+.shadow-box:active {
+    /* Bergerak ke bawah 2px */
+    transform: translateY(10px); 
+    /* Bayangan menjadi sedikit lebih kecil */
+    box-shadow: 0 2px 100px rgba(0, 0, 0, 0.09);
+}
